@@ -37,6 +37,8 @@ export function mapArticlePage(page: any): PostMetadata {
     summary: page.properties.summary.rich_text[0]?.plain_text,
     status: page.properties.status.select?.name,
     last_fetched_time: page.properties.last_fetched_time?.date?.start ?? null,
+    // 置顶为可选 checkbox：老数据库可能没有该属性，缺失时按 false 处理
+    pinned: page.properties.pinned?.checkbox ?? false,
   };
 }
 

@@ -26,6 +26,8 @@ function formatFrontmatter(meta: PostMetadata, lastFetchTime: string): string {
   fm.push(`summary: "${yamlEsc(meta.summary)}"`);
   fm.push(`cover: "${yamlEsc(meta.cover || '')}"`);
   fm.push(`icon: "${yamlEsc(meta.icon || '')}"`);
+  // 始终显式写出 false：取消置顶时必须覆盖掉旧 .md 中残留的 true
+  fm.push(`pinned: ${meta.pinned ? 'true' : 'false'}`);
   return fm.join('\n');
 }
 

@@ -12,6 +12,7 @@ page_id: "38cc485e-f356-80f5-a82b-c21e656e220a"
 summary: "本篇文章仅供 md 测试，无实际意义。"
 cover: ""
 icon: ""
+pinned: true
 ---
 
 

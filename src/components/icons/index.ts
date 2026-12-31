@@ -20,6 +20,7 @@ export {
   Monitor,
   Moon,
   Palette,
+  Pin,
   RefreshCw as Refresh,
   Rss,
   Search,

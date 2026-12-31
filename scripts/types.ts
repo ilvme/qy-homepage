@@ -17,6 +17,8 @@ export interface PostMetadata extends PageMetadata {
   summary?: string;
   /** 是否开启评论，默认 true。设为 false 则关闭该文章评论 */
   comments?: boolean;
+  /** 是否在 /posts 列表置顶，默认 false */
+  pinned?: boolean;
 }
 
 export interface ShareMetadata extends PostMetadata {

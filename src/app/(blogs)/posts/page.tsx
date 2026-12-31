@@ -6,6 +6,7 @@ import { EmptyShower } from '@/components/ui/EmptyShower';
 import { PageHero } from '@/components/ui/PageHero';
 import Pagination from '@/components/ui/Pagination';
 import { getAllPosts } from '@/libs/content-loader';
+import { parseDate } from '@/libs/content-supports';
 import { paginate } from '@/libs/paginate';
 import { getNavTitle, siteConfig } from '@/site.config';
 
@@ -19,7 +20,12 @@ export default async function Posts({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const posts = await getAllPosts();
+  // 置顶只在 /posts 列表生效：置顶优先，组内仍按日期倒序
+  const posts = (await getAllPosts()).sort(
+    (a, b) =>
+      Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) ||
+      parseDate(b.date).getTime() - parseDate(a.date).getTime(),
+  );
   const { page: pageParam } = await searchParams;
 
   const {
@@ -63,7 +69,7 @@ export default async function Posts({
           <ul className="space-y-0.5">
             {pagedPosts.map((post) => (
               <li key={post.slug}>
-                <PostItem postMetadata={post} />
+                <PostItem postMetadata={post} pinned={post.pinned} />
               </li>
             ))}
           </ul>
