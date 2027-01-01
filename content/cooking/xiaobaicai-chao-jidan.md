@@ -6,11 +6,11 @@ category: "小炒"
 tags: ["素食"]
 status: "published"
 type: "cooking"
-last_fetched_time: "2026-12-31T19:25:29.331Z"
-last_edited_time: "2026-12-31T12:28:00.000Z"
+last_fetched_time: "2027-01-01T09:11:24.937Z"
+last_edited_time: "2027-01-01T01:42:00.000Z"
 page_id: "447c485e-f356-805e-bccb-fd504d6fb8d7"
 summary: ""
-cover: ""
+cover: "/notion-images/cooking/xiaobaicai-chao-jidan/cover.webp"
 icon: ""
 ---
 
